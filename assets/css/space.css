@@ -54,3 +54,39 @@ html { background: oklch(0.148 0.014 258); }
   color:oklch(0.98 0 0) !important;
   background:oklch(1 0 0 / 0.04) !important;
 }
+
+/* Project spotlight — click-to-play video facade (assets/js/spotlight.js). */
+.yt-facade {
+  cursor:pointer;
+}
+
+.yt-facade img {
+  transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .55s ease;
+}
+
+.yt-facade:hover img,
+.yt-facade:focus-visible img {
+  transform:scale(1.04);
+  opacity:1;
+}
+
+.yt-facade .yt-play {
+  transition:transform .55s cubic-bezier(.16,1,.3,1),background .45s ease,border-color .45s ease;
+}
+
+.yt-facade:hover .yt-play,
+.yt-facade:focus-visible .yt-play {
+  transform:translate(-50%,-50%) scale(1.1);
+  background:var(--accent, oklch(0.79 0.13 82));
+  border-color:var(--accent, oklch(0.79 0.13 82));
+}
+
+.yt-facade:hover .yt-play svg,
+.yt-facade:focus-visible .yt-play svg {
+  fill:oklch(0.17 0.016 258);
+}
+
+.yt-facade:focus-visible {
+  outline:2px solid var(--accent, oklch(0.79 0.13 82));
+  outline-offset:-4px;
+}
